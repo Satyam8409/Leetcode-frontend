@@ -79,6 +79,7 @@ const authSlice=createSlice({
         user:null,
         isAuthenticated:false,
         loading:false,
+        authChecking:true,
         error:null,
     },
     reducers:{},
@@ -88,75 +89,70 @@ const authSlice=createSlice({
             .addCase(registerUser.pending, (state)=>{
                 state.loading=true;
                 state.error = null;
-
             })
             .addCase(registerUser.fulfilled, (state,action)=>{
+                state.loading=false;
                 state.user=action.payload;
-                state.loading=false;
                 state.isAuthenticated=!!action.payload;
-
             })
-            .addCase(registerUser.rejected ,(state,action)=>{
+            .addCase(registerUser.rejected, (state,action)=>{
                 state.loading=false;
-                state.error=action?.payload || 'some error occured';
+                state.error=action.payload || 'Some error occurred';
                 state.isAuthenticated=false;
                 state.user=null;
             })
 
-
             // Login User Cases
-            .addCase(loginUser.pending, (state) => {
-              state.loading = true;
-              state.error = null;
+            .addCase(loginUser.pending, (state)=>{
+                state.loading = true;
+                state.error = null;
             })
-            .addCase(loginUser.fulfilled, (state, action) => {
-              state.loading = false;
-              state.isAuthenticated = !!action.payload;
-              state.user = action.payload;
+            .addCase(loginUser.fulfilled, (state, action)=>{
+                state.loading = false;
+                state.isAuthenticated = !!action.payload;
+                state.user = action.payload;
             })
-            .addCase(loginUser.rejected, (state, action) => {
-              state.loading = false;
-              state.error = action.payload || 'Something went wrong';
-              state.isAuthenticated = false;
-              state.user = null;
+            .addCase(loginUser.rejected, (state,action)=>{
+                state.loading = false;
+                state.error = action.payload || 'Something went wrong';
+                state.isAuthenticated = false;
+                state.user = null;
             })
 
             // Check Auth Cases
-            .addCase(checkAuth.pending, (state) => {
-              state.loading = true;
-              state.error = null;
+            .addCase(checkAuth.pending, (state)=>{
+                state.authChecking = true;
             })
-            .addCase(checkAuth.fulfilled, (state, action) => {
-              state.loading = false;
-              state.isAuthenticated = !!action.payload;
-              state.user = action.payload;
+            .addCase(checkAuth.fulfilled, (state, action)=>{
+                state.authChecking = false;
+                state.isAuthenticated = !!action.payload;
+                state.user = action.payload;
             })
-            .addCase(checkAuth.rejected, (state, action) => {
-              state.loading = false;
-              state.error = action.payload || 'Something went wrong';
-              state.isAuthenticated = false;
-              state.user = null;
+            .addCase(checkAuth.rejected, (state)=>{
+                state.authChecking = false;
+                state.isAuthenticated = false;
+                state.user = null;
             })
 
             // Logout User Cases
-            .addCase(logoutUser.pending, (state) => {
-              state.loading = true;
-              state.error = null;
+            .addCase(logoutUser.pending, (state)=>{
+                state.loading = true;
+                state.error = null;
             })
-            .addCase(logoutUser.fulfilled, (state) => {
-              state.loading = false;
-              state.user = null;
-              state.isAuthenticated = false;
-              state.error = null;
+            .addCase(logoutUser.fulfilled, (state)=>{
+                state.loading = false;
+                state.user = null;
+                state.isAuthenticated = false;
+                state.error = null;
             })
-            .addCase(logoutUser.rejected, (state, action) => {
-              state.loading = false;
-              state.error = action.payload || 'Something went wrong';
-              state.isAuthenticated = false;
-              state.user = null;
+            .addCase(logoutUser.rejected, (state,action)=>{
+                state.loading = false;
+                state.error = action.payload || 'Something went wrong';
+                state.isAuthenticated = false;
+                state.user = null;
             });
     }
-})
+});
 
 export default authSlice.reducer;
 

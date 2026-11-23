@@ -33,36 +33,29 @@ import AdminDelete from './components/AdminDelete';
 */
 
 function App(){
-    const {isAuthenticated, loading, user}= useSelector((state)=>state.auth);
+    const {isAuthenticated, authChecking, user}= useSelector((state)=>state.auth);
     const dispatch=useDispatch();
     
     useEffect(()=>{
         dispatch(checkAuth());
-    },[])
-
-    if(loading){
-        return(
-            <div className="min-h-screen flex justify-center items-center">
-                <span className="loading loading-spinner loading-lg"></span>
-            </div>
-        )
-    }
+    },[dispatch])
 
     return(
         <>
             <Routes>
-                <Route path="/" element={isAuthenticated?<Homepage></Homepage>:<Navigate to="/signup"></Navigate>}></Route>
-                <Route path="/login" element={isAuthenticated?<Navigate to="/"></Navigate>:<Login></Login>}></Route>
-                <Route path="/signup" element={isAuthenticated?<Navigate to="/"></Navigate>:<Signup></Signup>}></Route>
-                <Route path="/admin" element={isAuthenticated && user?.role==='admin' ? <Admin></Admin> : <Navigate to='/'></Navigate>}></Route>
-                <Route path="/admin/create" element={isAuthenticated && user?.role==='admin'? <AdminPanel></AdminPanel> :<Navigate to='/'></Navigate>}></Route>
-                <Route path="/admin/delete" element={isAuthenticated && user?.role==='admin'? <AdminDelete></AdminDelete> :<Navigate to='/'></Navigate>}></Route>
+                <Route path="/" element={authChecking?<div className="min-h-screen flex justify-center items-center"><span className="loading loading-spinner loading-lg"></span></div>:isAuthenticated?<Homepage></Homepage>:<Navigate to="/signup" replace></Navigate>}></Route>
+                <Route path="/login" element={!authChecking && isAuthenticated?<Navigate to="/" replace></Navigate>:<Login></Login>}></Route>
+                <Route path="/signup" element={!authChecking && isAuthenticated?<Navigate to="/" replace></Navigate>:<Signup></Signup>}></Route>
+                <Route path="/admin" element={authChecking?<div className="min-h-screen flex justify-center items-center"><span className="loading loading-spinner loading-lg"></span></div>:isAuthenticated && user?.role==='admin' ? <Admin></Admin> : <Navigate to='/' replace></Navigate>}></Route>
+                <Route path="/admin/create" element={authChecking?<div className="min-h-screen flex justify-center items-center"><span className="loading loading-spinner loading-lg"></span></div>:isAuthenticated && user?.role==='admin'? <AdminPanel></AdminPanel> :<Navigate to='/' replace></Navigate>}></Route>
+                <Route path="/admin/delete" element={authChecking?<div className="min-h-screen flex justify-center items-center"><span className="loading loading-spinner loading-lg"></span></div>:isAuthenticated && user?.role==='admin'? <AdminDelete></AdminDelete> : <Navigate to='/' replace></Navigate>}></Route>
                 <Route path="/problem/:problemId" element={<ProblemPage></ProblemPage>}></Route>
             </Routes>
         </>
     )
 }
 export default App;
+
 
 /* admin panel pe jane wala agar admin hai fir v usko jane nhi de raha hai aisa kyu
     -kyuki iss route ko manually /admin likh ke jane ka try kr rahe hai jisse pura site refresh ho jata hai 
