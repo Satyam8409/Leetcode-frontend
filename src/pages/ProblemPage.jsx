@@ -4,6 +4,7 @@ import Editor from '@monaco-editor/react';
 import { useParams } from 'react-router';
 import axiosClient from "../utils/axiosClien";
 import SubmissionHistory from '../components/SubmissionHistory';
+import Navbar from '../components/Navbar';
     
 const ProblemPage=()=>{
     const [problem, setProblem] = useState(null);
@@ -129,6 +130,8 @@ const ProblemPage=()=>{
 
     return (
         <div className="h-screen flex flex-col overflow-hidden bg-[#0B1020] text-slate-100">
+
+            <Navbar showBackButton={true} />
 
             {/* Left and Right Workspace */}
             <div className="flex flex-1 min-h-0 flex-col gap-3 p-3 lg:flex-row lg:gap-4 lg:p-4">

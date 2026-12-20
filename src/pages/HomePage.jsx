@@ -1,17 +1,16 @@
 import { useEffect, useState } from 'react';
-import { NavLink, useNavigate } from 'react-router'; 
-import { useDispatch, useSelector } from 'react-redux';
+import { NavLink,useLocation} from 'react-router'; 
+import { useSelector } from 'react-redux';
 import axiosClient from '../utils/axiosClien';
-import { logoutUser } from '../authSlice';
+import Navbar from '../components/Navbar';
 
 export default function Homepage(){
     const [problems, setProblems] = useState([]);
     const [solvedProblems, setSolvedProblems] = useState([]);
     const [filters, setFilters] = useState({difficulty: 'all',tag: 'all',status: 'all' });
+    const {hash}=useLocation();
 
-    const dispatch = useDispatch();
     const { user } = useSelector((state) => state.auth);
-    const navigate=useNavigate();
 
     useEffect(()=>{
         const fetchProblems=async()=>{
@@ -38,13 +37,16 @@ export default function Homepage(){
         if(user)
             fetchSolvedProblems();
     }, [user]);
-    
-    //logout functionality achieved
-    const handleLogout=()=>{
-        dispatch(logoutUser());
-        setSolvedProblems([]); // empty solved problems on logout
-    };
 
+    useEffect(()=>{
+        if(hash === '#problems'){
+        document.getElementById('problems')?.scrollIntoView({
+            behavior:'smooth',
+            block:'start'
+        });
+    }
+    },[hash]);
+    
     //filter problem 
     const filteredProblems=problems.filter((problem)=>{
         const difficultyMatch=filters.difficulty === 'all' || problem.difficulty === filters.difficulty;
@@ -60,38 +62,7 @@ export default function Homepage(){
         <div className="min-h-screen bg-[#0B1020] text-white">
 
             {/* Navigation Bar */}
-            <nav className="navbar border-b border-white/10 bg-[#0B1020]/90 px-6 shadow-lg backdrop-blur-xl">
-                <div className="flex-1">
-                    <NavLink to="/" className="btn btn-ghost text-2xl font-bold tracking-tight text-white hover:bg-white/5">
-                        <span className="text-violet-400">Code</span>Sphere
-                    </NavLink>
-                </div>
-
-                {/* admin button */}            
-                {/* logout functionality */}
-                <div className="flex-none gap-4">
-                    <div className="dropdown dropdown-end">
-                        <div tabIndex={0} className="btn btn-ghost rounded-xl text-slate-200 hover:bg-white/10">
-                            {user.firstName?user.firstName:'default'}
-                        </div>
-                            <ul className="mt-3 p-2 shadow menu menu-sm dropdown-content bg-[#171E32] text-slate-200 rounded-box w-52 border border-white/10">
-                                <li>
-                                    <button onClick={handleLogout} className="hover:!bg-violet-500/20 hover:!text-violet-300">
-                                        Logout
-                                    </button>
-                                </li>
-                                {user?.role=='admin'&&(
-                                    <>
-                                        <li className="my-1 border-t border-white/15"></li>
-                                        <li>
-                                            <NavLink to='/admin' className="hover:!bg-violet-500/20 hover:!text-violet-300">Admin</NavLink>
-                                        </li>
-                                    </>
-                                )}
-                            </ul>
-                    </div>
-                </div>
-            </nav>
+            <Navbar />
 
             {/* Main Content */}
             <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
@@ -132,7 +103,7 @@ export default function Homepage(){
                 </div>
     
                     {/*Problems List*/}
-                <div className="mb-5 flex items-center justify-between">
+                <div id="problems" className="mb-5 flex scroll-mt-24 items-center justify-between">
                     <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
                         Coding Challenges
                     </h2>
