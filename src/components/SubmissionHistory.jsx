@@ -69,7 +69,7 @@ const SubmissionHistory = ({ problemId }) => {
   return (
     <div className="container mx-auto p-2 text-slate-200">
       <h2 className="text-lg font-bold mb-4 text-center text-white">Submission History</h2>
-      
+
       {submissions.length === 0 ? (
         <div className="rounded-lg border border-white/10 bg-[#1B2238] p-4 text-slate-300">
           <div>
@@ -82,7 +82,7 @@ const SubmissionHistory = ({ problemId }) => {
       ) : (
         <>
           <div className="overflow-x-auto rounded-lg border border-white/10">
-            <table className="table table-zebra w-full bg-[#171E32] text-slate-200">
+            <table className="table w-full bg-[#171E32] text-slate-200">
               <thead className="bg-[#202840] text-slate-300">
                 <tr>
                   <th className="text-slate-300">#</th>
@@ -97,7 +97,7 @@ const SubmissionHistory = ({ problemId }) => {
               </thead>
               <tbody>
                 {submissions?.map((sub, index) => (
-                  <tr key={sub._id} className="border-white/10 hover:bg-[#202840]">
+                  <tr key={sub._id} className="bg-[#171E32] even:bg-[#202840] hover:!bg-[#283450]">
                     <td className="text-slate-400">{index + 1}</td>
                     <td className="font-mono text-violet-300">{sub.language}</td>
                     <td>
@@ -105,7 +105,7 @@ const SubmissionHistory = ({ problemId }) => {
                         {sub.status.charAt(0).toUpperCase() + sub.status.slice(1)}
                       </span>
                     </td>
-                    
+
                     <td className="font-mono text-slate-300">{sub.runtime}sec</td>
                     <td className="font-mono text-slate-300">{formatMemory(sub.memory)}</td>
                     <td className="font-mono text-slate-300">{sub.testCasesPassed}/{sub.testCasesTotal}</td>
@@ -132,7 +132,7 @@ const SubmissionHistory = ({ problemId }) => {
             <h3 className="font-bold text-lg mb-4 text-white">
               Submission Details: {selectedSubmission.language}
             </h3>
-            
+
             <div className="mb-4">
               <div className="flex flex-wrap gap-2 mb-2">
                 <span className={`badge ${getStatusColor(selectedSubmission.status)}`}>
@@ -148,7 +148,7 @@ const SubmissionHistory = ({ problemId }) => {
                   Passed: {selectedSubmission.testCasesPassed}/{selectedSubmission.testCasesTotal}
                 </span>
               </div>
-              
+
               {selectedSubmission.errorMessage && (
                 <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-red-300 mt-2">
                   <div>
@@ -157,11 +157,11 @@ const SubmissionHistory = ({ problemId }) => {
                 </div>
               )}
             </div>
-            
+
             <pre className="p-4 bg-[#090D16] text-slate-200 rounded-lg overflow-x-auto border border-white/10">
               <code>{selectedSubmission.code}</code>
             </pre>
-            
+
             <div className="modal-action">
               <button className="btn btn-sm btn-outline border-slate-500 text-slate-200 hover:bg-violet-600 hover:border-violet-600" onClick={() => setSelectedSubmission(null)}> Close </button>
             </div>

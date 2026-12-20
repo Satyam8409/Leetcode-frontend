@@ -2,7 +2,7 @@ import { NavLink, useLocation } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { logoutUser } from '../authSlice';
 
-const Navbar=()=>{
+const Navbar=({showBackButton=false})=>{
     const dispatch=useDispatch();
     const {user}=useSelector((state)=>state.auth);
     const {pathname, hash}=useLocation();
@@ -45,7 +45,14 @@ const Navbar=()=>{
                 </button>
             </div>
 
-            <div className="flex flex-1 justify-end">
+            <div className="flex flex-1 justify-end items-center gap-3">
+
+                {showBackButton && (
+                    <NavLink to="/#problems" className="btn btn-ghost btn-sm border border-slate-600 text-slate-200 hover:border-violet-400 hover:bg-violet-500/10">
+                        ← Back to Problems
+                    </NavLink>
+                )}
+
                 <div className="dropdown dropdown-end">
                     <button tabIndex={0} className="btn btn-ghost h-auto min-h-0 gap-2 rounded-xl px-2 py-1.5 text-slate-200 hover:bg-white/5 sm:px-3">
                         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-violet-600 text-base font-semibold text-white">
