@@ -1,39 +1,7 @@
-import React, { useState } from 'react';
-import { Plus, Edit, Trash2, Home, RefreshCw, Zap } from 'lucide-react';
 import { NavLink } from 'react-router';
+import { adminOptions } from '../constants/AdminOptions';
 
 function Admin() {
-  const [selectedOption, setSelectedOption] = useState(null);
-
-  const adminOptions = [
-    {
-      id: 'create',
-      title: 'Create Problem',
-      description: 'Add a new coding problem to the platform',
-      icon: Plus,
-      color: 'btn-success',
-      bgColor: 'bg-success/10',
-      route: '/admin/create'
-    },
-    {
-      id: 'update',
-      title: 'Update Problem',
-      description: 'Edit existing problems and their details',
-      icon: Edit,
-      color: 'btn-warning',
-      bgColor: 'bg-warning/10',
-      route: '/admin/update'
-    },
-    {
-      id: 'delete',
-      title: 'Delete Problem',
-      description: 'Remove problems from the platform',
-      icon: Trash2,
-      color: 'btn-error',
-      bgColor: 'bg-error/10',
-      route: '/admin/delete'
-    }
-  ];
 
   return (
     <div className="min-h-screen bg-base-200">
@@ -73,14 +41,12 @@ function Admin() {
                   
                   {/* Action Button */}
                   <div className="card-actions">
-                    <div className="card-actions">
                     <NavLink 
                     to={option.route}
                    className={`btn ${option.color} btn-wide`}
                    >
                    {option.title}
                    </NavLink>
-                   </div>
                   </div>
                 </div>
               </div>
