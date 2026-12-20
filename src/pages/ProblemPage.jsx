@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import Editor from '@monaco-editor/react';
@@ -10,7 +9,9 @@ const ProblemPage=()=>{
     const [problem, setProblem] = useState(null);
     const [selectedLanguage, setSelectedLanguage] = useState('javascript');
     const [code, setCode] = useState('');
-    const [loading, setLoading] = useState(false);
+    const [problemLoading, setProblemLoading] = useState(false);
+    const [runLoading, setRunLoading] = useState(false);
+    const [submitLoading, setSubmitLoading] = useState(false);
     const [runResult, setRunResult] = useState(null);
     const [submitResult, setSubmitResult] = useState(null);
     const [activeLeftTab, setActiveLeftTab] = useState('description');
@@ -22,7 +23,7 @@ const ProblemPage=()=>{
   // Fetch problem data
     useEffect(() => {
         const fetchProblem = async () => {
-            setLoading(true);
+            setProblemLoading(true);
             try{
                 const response = await axiosClient.get(`/problem/problemById/${problemId}`);
                 const initialCode = response.data.startCode.find((sc) => {                
@@ -37,12 +38,12 @@ const ProblemPage=()=>{
 
                 setProblem(response.data);
                 setCode(initialCode);
-                setLoading(false);
+                setProblemLoading(false);
 
             }
             catch(error){
                 console.error('Error fetching problem:', error);
-                setLoading(false);
+                setProblemLoading(false);
             }
         };
         fetchProblem();
@@ -67,35 +68,35 @@ const ProblemPage=()=>{
     };
 
     const handleRun = async () => {
-        setLoading(true);
+        setRunLoading(true);
         setRunResult(null);
         try {
             const response = await axiosClient.post(`/code/run/${problemId}`, { code, language: selectedLanguage});
             setRunResult(response.data);
-            setLoading(false);
+            setRunLoading(false);
             setActiveRightTab('testcase');
         } 
         catch (error) {
             console.error('Error running code:', error);
             setRunResult({success: false, error: 'Internal server error'});
-            setLoading(false);
+            setRunLoading(false);
             setActiveRightTab('testcase');
         }
     };
 
     const handleSubmitCode = async () => {
-        setLoading(true);
+        setSubmitLoading(true);
         setSubmitResult(null);
         try {
             const response = await axiosClient.post(`/code/submit/${problemId}`, {code:code,language: selectedLanguage});
             setSubmitResult(response.data);
-            setLoading(false);
+            setSubmitLoading(false);
             setActiveRightTab('result');
         } 
         catch (error) {
             console.error('Error submitting code:', error);
             setSubmitResult(null);
-            setLoading(false);
+            setSubmitLoading(false);
             setActiveRightTab('result');
         }
     };
@@ -118,7 +119,7 @@ const ProblemPage=()=>{
         }
     };
 
-    if (loading && !problem) {
+    if (problemLoading && !problem) {
         return (
             <div className="flex justify-center items-center min-h-screen bg-[#0B1020]">
                 <span className="loading loading-spinner loading-lg text-violet-500"></span>
@@ -292,14 +293,20 @@ const ProblemPage=()=>{
 
                                   {/* Action Buttons */}
                                   <div className="px-3 py-2 border-t border-white/10 flex justify-between items-center shrink-0 sm:px-4">
-                                      <div className="flex gap-2">
-                                          <button className={`btn btn-xs min-h-8 h-8 border border-slate-600 bg-transparent px-3 text-xs text-slate-200 shadow-none hover:border-violet-400 hover:bg-violet-500/10 hover:text-white ${loading ? 'loading' : ''}`} onClick={handleRun} disabled={loading}>Run</button>
-                                          <button className={`btn btn-primary btn-xs min-h-8 h-8 border-0 bg-violet-600 px-3 text-xs text-white shadow-none hover:bg-violet-500 ${loading ? 'loading' : ''}`} onClick={handleSubmitCode} disabled={loading}>Submit</button>
-                                      </div>
-                                      <div>
-                                          <button className="btn btn-ghost btn-xs min-h-8 h-8 border border-slate-600 px-3 text-xs text-slate-200 shadow-none hover:border-violet-400 hover:bg-violet-500/10 hover:text-white" onClick={() => setActiveRightTab('testcase')}>Console</button>
-                                      </div>
-                                  </div>
+                                    <div className="flex gap-2">
+                                        <button className="btn btn-xs min-h-8 h-8 border border-slate-600 bg-transparent px-3 text-xs text-slate-200 shadow-none hover:border-violet-400 hover:bg-violet-500/10 hover:text-white disabled:opacity-100" onClick={handleRun} disabled={runLoading}>
+                                            {runLoading && <span className="loading loading-spinner loading-xs"></span>}
+                                            Run
+                                        </button>
+                                        <button className="btn btn-primary btn-xs min-h-8 h-8 border-0 bg-violet-600 px-3 text-xs text-white shadow-none hover:bg-violet-500 disabled:opacity-100" onClick={handleSubmitCode} disabled={submitLoading}>
+                                            {submitLoading && <span className="loading loading-spinner loading-xs"></span>}
+                                            Submit
+                                        </button>
+                                    </div>
+                                    <div>
+                                        <button className="btn btn-ghost btn-xs min-h-8 h-8 border border-slate-600 px-3 text-xs text-slate-200 shadow-none hover:border-violet-400 hover:bg-violet-500/10 hover:text-white" onClick={() => setActiveRightTab('testcase')}>Console</button>
+                                    </div>
+                                </div>
                             </div>
                         )}
 
@@ -370,7 +377,6 @@ const ProblemPage=()=>{
                                 )}
                             </div>
                         )}
-
 
                         {/* RESULT */}
                         {activeRightTab === 'result' && (
