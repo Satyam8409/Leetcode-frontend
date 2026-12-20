@@ -5,6 +5,7 @@ import { useDispatch,useSelector } from "react-redux";
 import { loginUser } from "../authSlice";
 import { useEffect, useState } from "react";
 import { useNavigate, NavLink } from "react-router";
+import AuthErrorMessage from "../components/AuthErrorMessage";
 
 const loginSchema=z.object({
     emailId:z.string().email('Invalid Email'),
@@ -41,6 +42,8 @@ export default function Login(){
                     <p className="text-center text-sm text-slate-400 mt-1 mb-5">Sign in to continue your coding journey</p>
 
                     <form onSubmit={handleSubmit(onSubmit)}>
+                        <AuthErrorMessage message={error} />
+
                         <div className="form-control mt-4">
                             <label className="label mb-1"><span className="label-text text-slate-300 font-medium">Email</span></label>
                             <input className={`input w-full bg-white/5 border border-white/10 text-white placeholder:text-slate-500 rounded-xl focus:outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-500/20 ${errors.emailId && 'input-error border-red-500'}`} {...register('emailId')} type="email" placeholder="enter email" />
