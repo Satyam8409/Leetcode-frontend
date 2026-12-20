@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import axiosClient from '../utils/axiosClien'
 
-const AdminDelete = () => {
+const DeleteProblem  = () => {
   const [problems, setProblems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -27,7 +27,7 @@ const AdminDelete = () => {
     if (!window.confirm('Are you sure you want to delete this problem?')) return;
     try {
       await axiosClient.delete(`/problem/delete/${id}`);
-      setProblems(problems.filter(problem => problem._id !== id));
+      setProblems(currentProblems => currentProblems.filter(problem => problem._id !== id));;
     } catch (err) {
       setError('Failed to delete problem');
       console.error(err);
@@ -78,7 +78,7 @@ const AdminDelete = () => {
                 <th>{index + 1}</th>
                 <td>{problem.title}</td>
                 <td>
-                  <span className={`badge ${problem.difficulty === 'Easy' ? 'badge-success' : problem.difficulty === 'Medium' ? 'badge-warning' : 'badge-error'}`}>
+                  <span className={`badge ${problem.difficulty === 'easy' ? 'badge-success' : problem.difficulty === 'medium' ? 'badge-warning' : 'badge-error'}`}>
                     {problem.difficulty}
                   </span>
                 </td>
@@ -101,4 +101,4 @@ const AdminDelete = () => {
   );
 };
 
-export default AdminDelete;
+export default DeleteProblem;

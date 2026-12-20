@@ -7,8 +7,8 @@ import {useDispatch,useSelector} from 'react-redux';
 import { useEffect } from "react";
 import ProblemPage from "./pages/ProblemPage";
 import Admin from "./pages/Admin";
-import AdminPanel from "./components/AdminPanel";
-import AdminDelete from './components/AdminDelete';
+import CreateProblem from "./pages/CreateProblem";
+import DeleteProblem from "./pages/DeleteProblem";
 
 function App(){
     const {isAuthenticated, authChecking, user}= useSelector((state)=>state.auth);
@@ -25,9 +25,8 @@ function App(){
                 <Route path="/login" element={!authChecking && isAuthenticated?<Navigate to="/" replace></Navigate>:<Login></Login>}></Route>
                 <Route path="/signup" element={!authChecking && isAuthenticated?<Navigate to="/" replace></Navigate>:<Signup></Signup>}></Route>
                 <Route path="/admin" element={authChecking?<div className="min-h-screen flex justify-center items-center"><span className="loading loading-spinner loading-lg"></span></div>:isAuthenticated && user?.role==='admin' ? <Admin></Admin> : <Navigate to='/' replace></Navigate>}></Route>
-                <Route path="/admin/create" element={authChecking?<div className="min-h-screen flex justify-center items-center"><span className="loading loading-spinner loading-lg"></span></div>:isAuthenticated && user?.role==='admin'? <AdminPanel></AdminPanel> :<Navigate to='/' replace></Navigate>}></Route>
-                <Route path="/admin/delete" element={authChecking?<div className="min-h-screen flex justify-center items-center"><span className="loading loading-spinner loading-lg"></span></div>:isAuthenticated && user?.role==='admin'? <AdminDelete></AdminDelete> : <Navigate to='/' replace></Navigate>}></Route>
-                <Route path="/problem/:problemId" element={<ProblemPage></ProblemPage>}></Route>
+                <Route path="/admin/create" element={authChecking?<div className="min-h-screen flex justify-center items-center"><span className="loading loading-spinner loading-lg"></span></div>:isAuthenticated && user?.role==='admin'? <CreateProblem></CreateProblem> :<Navigate to='/' replace></Navigate>}></Route>
+                <Route path="/admin/delete" element={authChecking?<div className="min-h-screen flex justify-center items-center"><span className="loading loading-spinner loading-lg"></span></div>:isAuthenticated && user?.role==='admin'? <DeleteProblem></DeleteProblem> : <Navigate to='/' replace></Navigate>}></Route><Route path="/problem/:problemId" element={<ProblemPage></ProblemPage>}></Route>
             </Routes>
         </>
     )
